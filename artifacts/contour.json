@@ -1,0 +1,769 @@
+{
+  "budgets": [
+    10,
+    20,
+    40,
+    80
+  ],
+  "shapes": {
+    "circle": {
+      "rdp": [
+        {
+          "budget": 10,
+          "kept": 10,
+          "max_error": 0.07610675973614009,
+          "mean_error": 0.045633750725649846
+        },
+        {
+          "budget": 20,
+          "kept": 20,
+          "max_error": 0.019728825378278157,
+          "mean_error": 0.0108642741928086
+        },
+        {
+          "budget": 40,
+          "kept": 40,
+          "max_error": 0.004930722286200524,
+          "mean_error": 0.0026437526417930762
+        },
+        {
+          "budget": 80,
+          "kept": 80,
+          "max_error": 0.0013704652454260894,
+          "mean_error": 0.0006249394255545509
+        }
+      ],
+      "visvalingam": [
+        {
+          "budget": 10,
+          "kept": 10,
+          "max_error": 0.11869654793500767,
+          "mean_error": 0.04589742549167478
+        },
+        {
+          "budget": 20,
+          "kept": 20,
+          "max_error": 0.025225098056205014,
+          "mean_error": 0.010645459950373108
+        },
+        {
+          "budget": 40,
+          "kept": 40,
+          "max_error": 0.006627234399603568,
+          "mean_error": 0.0025306391082483017
+        },
+        {
+          "budget": 80,
+          "kept": 80,
+          "max_error": 0.0016444756333984796,
+          "mean_error": 0.0006071217950019098
+        }
+      ],
+      "phi_scott": [
+        {
+          "budget": 10,
+          "kept": 10,
+          "max_error": 0.10428823976058729,
+          "mean_error": 0.04973430805987596
+        },
+        {
+          "budget": 20,
+          "kept": 20,
+          "max_error": 0.03970631432305691,
+          "mean_error": 0.011699569915088453
+        },
+        {
+          "budget": 40,
+          "kept": 40,
+          "max_error": 0.006025336792247216,
+          "mean_error": 0.0026751747186407465
+        },
+        {
+          "budget": 80,
+          "kept": 80,
+          "max_error": 0.0019732715717284697,
+          "mean_error": 0.0006479390864134642
+        }
+      ],
+      "phi_scott_pure": [
+        {
+          "budget": 10,
+          "kept": 10,
+          "max_error": 0.10428823976058699,
+          "mean_error": 0.049734308059876
+        },
+        {
+          "budget": 20,
+          "kept": 20,
+          "max_error": 0.03970631432305689,
+          "mean_error": 0.011699569915088453
+        },
+        {
+          "budget": 40,
+          "kept": 40,
+          "max_error": 0.006025336792247164,
+          "mean_error": 0.002675174718640739
+        },
+        {
+          "budget": 80,
+          "kept": 80,
+          "max_error": 0.00197327157172854,
+          "mean_error": 0.0006479390864134622
+        }
+      ]
+    },
+    "rose5": {
+      "rdp": [
+        {
+          "budget": 10,
+          "kept": 10,
+          "max_error": 0.27777031088638715,
+          "mean_error": 0.057706236712813525
+        },
+        {
+          "budget": 20,
+          "kept": 20,
+          "max_error": 0.11159007261185244,
+          "mean_error": 0.060612031697201536
+        },
+        {
+          "budget": 40,
+          "kept": 40,
+          "max_error": 0.08308089584769479,
+          "mean_error": 0.023697219004665215
+        },
+        {
+          "budget": 80,
+          "kept": 80,
+          "max_error": 0.01948988373577142,
+          "mean_error": 0.006087014665097128
+        }
+      ],
+      "visvalingam": [
+        {
+          "budget": 10,
+          "kept": 10,
+          "max_error": 0.8508969878026684,
+          "mean_error": 0.2638668058958108
+        },
+        {
+          "budget": 20,
+          "kept": 20,
+          "max_error": 0.47945603709071677,
+          "mean_error": 0.1222386842354563
+        },
+        {
+          "budget": 40,
+          "kept": 40,
+          "max_error": 0.10050033911906238,
+          "mean_error": 0.024588636245377285
+        },
+        {
+          "budget": 80,
+          "kept": 80,
+          "max_error": 0.022035366550014812,
+          "mean_error": 0.005944431547886358
+        }
+      ],
+      "phi_scott": [
+        {
+          "budget": 10,
+          "kept": 10,
+          "max_error": 0.2273207221481062,
+          "mean_error": 0.07431383899012618
+        },
+        {
+          "budget": 20,
+          "kept": 20,
+          "max_error": 0.22732072214810628,
+          "mean_error": 0.059429986579860976
+        },
+        {
+          "budget": 40,
+          "kept": 40,
+          "max_error": 0.07863731712726783,
+          "mean_error": 0.01973959514690031
+        },
+        {
+          "budget": 80,
+          "kept": 80,
+          "max_error": 0.016210561239229305,
+          "mean_error": 0.0046258907725537125
+        }
+      ],
+      "phi_scott_pure": [
+        {
+          "budget": 10,
+          "kept": 10,
+          "max_error": 0.9048903196021826,
+          "mean_error": 0.21798602011723878
+        },
+        {
+          "budget": 20,
+          "kept": 20,
+          "max_error": 0.8660254037844388,
+          "mean_error": 0.2022506788129708
+        },
+        {
+          "budget": 40,
+          "kept": 40,
+          "max_error": 0.19994678868700586,
+          "mean_error": 0.03465252241984417
+        },
+        {
+          "budget": 80,
+          "kept": 80,
+          "max_error": 0.1338788370569335,
+          "mean_error": 0.014209664569385154
+        }
+      ]
+    },
+    "spiral": {
+      "rdp": [
+        {
+          "budget": 10,
+          "kept": 10,
+          "max_error": 0.24570214209781707,
+          "mean_error": 0.11311128122531691
+        },
+        {
+          "budget": 20,
+          "kept": 20,
+          "max_error": 0.0940339098182118,
+          "mean_error": 0.03791733660654973
+        },
+        {
+          "budget": 40,
+          "kept": 40,
+          "max_error": 0.024299353169343674,
+          "mean_error": 0.009276968064934625
+        },
+        {
+          "budget": 80,
+          "kept": 80,
+          "max_error": 0.00620624503811256,
+          "mean_error": 0.0022618993681881284
+        }
+      ],
+      "visvalingam": [
+        {
+          "budget": 10,
+          "kept": 10,
+          "max_error": 0.2732205845203993,
+          "mean_error": 0.11839504128757929
+        },
+        {
+          "budget": 20,
+          "kept": 20,
+          "max_error": 0.1795307308601567,
+          "mean_error": 0.05074225040674396
+        },
+        {
+          "budget": 40,
+          "kept": 40,
+          "max_error": 0.043596053375957525,
+          "mean_error": 0.012041938279977302
+        },
+        {
+          "budget": 80,
+          "kept": 80,
+          "max_error": 0.012123152359641214,
+          "mean_error": 0.0028302776060099787
+        }
+      ],
+      "phi_scott": [
+        {
+          "budget": 10,
+          "kept": 10,
+          "max_error": 0.315964925646747,
+          "mean_error": 0.11014915043888918
+        },
+        {
+          "budget": 20,
+          "kept": 20,
+          "max_error": 0.1086472326603816,
+          "mean_error": 0.04035569358645452
+        },
+        {
+          "budget": 40,
+          "kept": 40,
+          "max_error": 0.027077922711763267,
+          "mean_error": 0.009818294485230613
+        },
+        {
+          "budget": 80,
+          "kept": 80,
+          "max_error": 0.007398157215497187,
+          "mean_error": 0.0025144193365254077
+        }
+      ],
+      "phi_scott_pure": [
+        {
+          "budget": 10,
+          "kept": 10,
+          "max_error": 0.2862837810446155,
+          "mean_error": 0.1254963540285238
+        },
+        {
+          "budget": 20,
+          "kept": 20,
+          "max_error": 0.2845105650071975,
+          "mean_error": 0.07180926168932907
+        },
+        {
+          "budget": 40,
+          "kept": 40,
+          "max_error": 0.15237944040181936,
+          "mean_error": 0.027499318815002526
+        },
+        {
+          "budget": 80,
+          "kept": 80,
+          "max_error": 0.07436277278846837,
+          "mean_error": 0.00900447377602149
+        }
+      ]
+    },
+    "coastline": {
+      "rdp": [
+        {
+          "budget": 10,
+          "kept": 10,
+          "max_error": 0.022028504489647584,
+          "mean_error": 0.009572242458288515
+        },
+        {
+          "budget": 20,
+          "kept": 20,
+          "max_error": 0.014003181086507301,
+          "mean_error": 0.004017520168366982
+        },
+        {
+          "budget": 40,
+          "kept": 40,
+          "max_error": 0.005627070239110905,
+          "mean_error": 0.0011751398260722498
+        },
+        {
+          "budget": 80,
+          "kept": 80,
+          "max_error": 0.002489851621350221,
+          "mean_error": 0.00042380088227754204
+        }
+      ],
+      "visvalingam": [
+        {
+          "budget": 10,
+          "kept": 10,
+          "max_error": 0.34795768903123353,
+          "mean_error": 0.03499193600929462
+        },
+        {
+          "budget": 20,
+          "kept": 20,
+          "max_error": 0.0753508224281859,
+          "mean_error": 0.005157160758106622
+        },
+        {
+          "budget": 40,
+          "kept": 40,
+          "max_error": 0.0753508224281859,
+          "mean_error": 0.002666915127192813
+        },
+        {
+          "budget": 80,
+          "kept": 80,
+          "max_error": 0.008586129354737682,
+          "mean_error": 0.0005592948187240168
+        }
+      ],
+      "phi_scott": [
+        {
+          "budget": 10,
+          "kept": 10,
+          "max_error": 0.2172071487976418,
+          "mean_error": 0.019077632481758068
+        },
+        {
+          "budget": 20,
+          "kept": 20,
+          "max_error": 0.01933188906327357,
+          "mean_error": 0.005336087853252303
+        },
+        {
+          "budget": 40,
+          "kept": 40,
+          "max_error": 0.007718509018991893,
+          "mean_error": 0.00211860863168481
+        },
+        {
+          "budget": 80,
+          "kept": 80,
+          "max_error": 0.005149603522837246,
+          "mean_error": 0.0006239047402421342
+        }
+      ],
+      "phi_scott_pure": [
+        {
+          "budget": 10,
+          "kept": 10,
+          "max_error": 0.7974734658758093,
+          "mean_error": 0.25603928490143985
+        },
+        {
+          "budget": 20,
+          "kept": 20,
+          "max_error": 0.4656970593421921,
+          "mean_error": 0.10429051719822548
+        },
+        {
+          "budget": 40,
+          "kept": 40,
+          "max_error": 0.33723879147254593,
+          "mean_error": 0.08357428055086344
+        },
+        {
+          "budget": 80,
+          "kept": 80,
+          "max_error": 0.33723879147254593,
+          "mean_error": 0.07812586326357387
+        }
+      ]
+    },
+    "signature": {
+      "rdp": [
+        {
+          "budget": 10,
+          "kept": 10,
+          "max_error": 0.07575234446254743,
+          "mean_error": 0.022206581955979802
+        },
+        {
+          "budget": 20,
+          "kept": 20,
+          "max_error": 0.06688001872034297,
+          "mean_error": 0.019250230496974174
+        },
+        {
+          "budget": 40,
+          "kept": 40,
+          "max_error": 0.06043120512936075,
+          "mean_error": 0.01623602253588307
+        },
+        {
+          "budget": 80,
+          "kept": 80,
+          "max_error": 0.04659380569009881,
+          "mean_error": 0.012541142315802315
+        }
+      ],
+      "visvalingam": [
+        {
+          "budget": 10,
+          "kept": 10,
+          "max_error": 0.11557333604991396,
+          "mean_error": 0.028346988134009064
+        },
+        {
+          "budget": 20,
+          "kept": 20,
+          "max_error": 0.1104566138448254,
+          "mean_error": 0.023322418301044368
+        },
+        {
+          "budget": 40,
+          "kept": 40,
+          "max_error": 0.1104566138448254,
+          "mean_error": 0.019427405315673784
+        },
+        {
+          "budget": 80,
+          "kept": 80,
+          "max_error": 0.07095391588392193,
+          "mean_error": 0.014036375431912702
+        }
+      ],
+      "phi_scott": [
+        {
+          "budget": 10,
+          "kept": 10,
+          "max_error": 0.09296973806346977,
+          "mean_error": 0.02078699084502366
+        },
+        {
+          "budget": 20,
+          "kept": 20,
+          "max_error": 0.09296973806346977,
+          "mean_error": 0.01924916464704496
+        },
+        {
+          "budget": 40,
+          "kept": 40,
+          "max_error": 0.06298971657800047,
+          "mean_error": 0.01609234747058861
+        },
+        {
+          "budget": 80,
+          "kept": 80,
+          "max_error": 0.07236808928452512,
+          "mean_error": 0.013383017359946108
+        }
+      ],
+      "phi_scott_pure": [
+        {
+          "budget": 10,
+          "kept": 10,
+          "max_error": 0.69688044969693,
+          "mean_error": 0.12391567883881793
+        },
+        {
+          "budget": 20,
+          "kept": 20,
+          "max_error": 0.6866351673616399,
+          "mean_error": 0.11904750989487821
+        },
+        {
+          "budget": 40,
+          "kept": 40,
+          "max_error": 0.11133699034487918,
+          "mean_error": 0.020658306200905738
+        },
+        {
+          "budget": 80,
+          "kept": 80,
+          "max_error": 0.07830342399162052,
+          "mean_error": 0.016782987920766657
+        }
+      ]
+    }
+  },
+  "mean_error_change_vs_rdp_pct": {
+    "phi_scott": 14.37664463864154,
+    "phi_scott_pure": 1638.1062443296437,
+    "visvalingam": 53.921826727297585
+  },
+  "denoising": {
+    "sigma=0.01": {
+      "rdp": [
+        {
+          "budget": 10,
+          "mean_error_vs_clean": 0.014360106971724781
+        },
+        {
+          "budget": 20,
+          "mean_error_vs_clean": 0.007751155856467363
+        },
+        {
+          "budget": 40,
+          "mean_error_vs_clean": 0.008071581771521976
+        },
+        {
+          "budget": 80,
+          "mean_error_vs_clean": 0.0063764643807974804
+        }
+      ],
+      "visvalingam": [
+        {
+          "budget": 10,
+          "mean_error_vs_clean": 0.03402930021138979
+        },
+        {
+          "budget": 20,
+          "mean_error_vs_clean": 0.009118802385376039
+        },
+        {
+          "budget": 40,
+          "mean_error_vs_clean": 0.007955140204154072
+        },
+        {
+          "budget": 80,
+          "mean_error_vs_clean": 0.006998603391107619
+        }
+      ],
+      "phi_scott": [
+        {
+          "budget": 10,
+          "mean_error_vs_clean": 0.016029995041820566
+        },
+        {
+          "budget": 20,
+          "mean_error_vs_clean": 0.008396554544338585
+        },
+        {
+          "budget": 40,
+          "mean_error_vs_clean": 0.007331350692207108
+        },
+        {
+          "budget": 80,
+          "mean_error_vs_clean": 0.006295597088260071
+        }
+      ],
+      "phi_scott_pure": [
+        {
+          "budget": 10,
+          "mean_error_vs_clean": 0.12678613956460658
+        },
+        {
+          "budget": 20,
+          "mean_error_vs_clean": 0.11939968876130395
+        },
+        {
+          "budget": 40,
+          "mean_error_vs_clean": 0.011496855691880718
+        },
+        {
+          "budget": 80,
+          "mean_error_vs_clean": 0.009594192902045892
+        }
+      ]
+    },
+    "sigma=0.03": {
+      "rdp": [
+        {
+          "budget": 10,
+          "mean_error_vs_clean": 0.029048256064292906
+        },
+        {
+          "budget": 20,
+          "mean_error_vs_clean": 0.026393515845830197
+        },
+        {
+          "budget": 40,
+          "mean_error_vs_clean": 0.01916479151026527
+        },
+        {
+          "budget": 80,
+          "mean_error_vs_clean": 0.012030792251618103
+        }
+      ],
+      "visvalingam": [
+        {
+          "budget": 10,
+          "mean_error_vs_clean": 0.03647073462702078
+        },
+        {
+          "budget": 20,
+          "mean_error_vs_clean": 0.037717830403917456
+        },
+        {
+          "budget": 40,
+          "mean_error_vs_clean": 0.03108865965051584
+        },
+        {
+          "budget": 80,
+          "mean_error_vs_clean": 0.017575793215057214
+        }
+      ],
+      "phi_scott": [
+        {
+          "budget": 10,
+          "mean_error_vs_clean": 0.01695857671316256
+        },
+        {
+          "budget": 20,
+          "mean_error_vs_clean": 0.018239914016416562
+        },
+        {
+          "budget": 40,
+          "mean_error_vs_clean": 0.014270266760749275
+        },
+        {
+          "budget": 80,
+          "mean_error_vs_clean": 0.013328985184649778
+        }
+      ],
+      "phi_scott_pure": [
+        {
+          "budget": 10,
+          "mean_error_vs_clean": 0.13358317299628764
+        },
+        {
+          "budget": 20,
+          "mean_error_vs_clean": 0.13075003072049124
+        },
+        {
+          "budget": 40,
+          "mean_error_vs_clean": 0.021571807015086267
+        },
+        {
+          "budget": 80,
+          "mean_error_vs_clean": 0.02120331509424958
+        }
+      ]
+    },
+    "sigma=0.06": {
+      "rdp": [
+        {
+          "budget": 10,
+          "mean_error_vs_clean": 0.03424979134194743
+        },
+        {
+          "budget": 20,
+          "mean_error_vs_clean": 0.041113593261603
+        },
+        {
+          "budget": 40,
+          "mean_error_vs_clean": 0.02508034406941448
+        },
+        {
+          "budget": 80,
+          "mean_error_vs_clean": 0.02056670503386323
+        }
+      ],
+      "visvalingam": [
+        {
+          "budget": 10,
+          "mean_error_vs_clean": 0.0719692133313145
+        },
+        {
+          "budget": 20,
+          "mean_error_vs_clean": 0.04196675097833968
+        },
+        {
+          "budget": 40,
+          "mean_error_vs_clean": 0.03352173484034232
+        },
+        {
+          "budget": 80,
+          "mean_error_vs_clean": 0.02178221977597815
+        }
+      ],
+      "phi_scott": [
+        {
+          "budget": 10,
+          "mean_error_vs_clean": 0.03187313636537109
+        },
+        {
+          "budget": 20,
+          "mean_error_vs_clean": 0.028788581106025588
+        },
+        {
+          "budget": 40,
+          "mean_error_vs_clean": 0.02633746230640413
+        },
+        {
+          "budget": 80,
+          "mean_error_vs_clean": 0.02145131068909875
+        }
+      ],
+      "phi_scott_pure": [
+        {
+          "budget": 10,
+          "mean_error_vs_clean": 0.14431801604217603
+        },
+        {
+          "budget": 20,
+          "mean_error_vs_clean": 0.13964614864853828
+        },
+        {
+          "budget": 40,
+          "mean_error_vs_clean": 0.03268533532433019
+        },
+        {
+          "budget": 80,
+          "mean_error_vs_clean": 0.029934414198334664
+        }
+      ]
+    }
+  }
+}

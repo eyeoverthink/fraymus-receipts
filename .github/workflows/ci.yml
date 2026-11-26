@@ -1,0 +1,26 @@
+name: Fraymus Receipts CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-bench:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies (numpy, pytest, wasmtime)
+        run: pip install -r requirements.txt
+      - name: Run full pytest suite (including Wasmtime container load tests)
+        run: python -m pytest tests -q
+      - name: Run empirical verification benchmarks
+        run: |
+          python bench/bench_hypervector.py
+          python bench/bench_contour.py
+          python bench/bench_recognition.py
+          python bench/bench_rip.py
+          python bench/sim_belonging.py

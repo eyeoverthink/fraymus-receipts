@@ -1,0 +1,15 @@
+{
+  "dimensions": 16384,
+  "bit_density_mean": 0.49970855712890627,
+  "bit_density_min": 0.49810791015625,
+  "bit_density_max": 0.50189208984375,
+  "unrelated_similarity_mean": 0.49979975773737984,
+  "unrelated_similarity_max": 0.56671142578125,
+  "edit_similarity": {
+    "one_byte": 0.9982162475585937,
+    "one_percent": 0.9937835693359375,
+    "ten_percent": 0.9505233764648438,
+    "half": 0.7500152587890625,
+    "insert_one_byte": 0.5589187622070313
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "records": 200,
+  "modes": {
+    "zero": [
+      {
+        "corruption": 0.0,
+        "resonance_store_corrupted": 1.0,
+        "hash_store_corrupted": 1.0,
+        "resonance_damaged_query": 1.0,
+        "hash_damaged_query": 0.0
+      },
+      {
+        "corruption": 0.2,
+        "resonance_store_corrupted": 1.0,
+        "hash_store_corrupted": 0.0,
+        "resonance_damaged_query": 1.0,
+        "hash_damaged_query": 0.0
+      },
+      {
+        "corruption": 0.4,
+        "resonance_store_corrupted": 1.0,
+        "hash_store_corrupted": 0.0,
+        "resonance_damaged_query": 1.0,
+        "hash_damaged_query": 0.0
+      },
+      {
+        "corruption": 0.6,
+        "resonance_store_corrupted": 1.0,
+        "hash_store_corrupted": 0.0,
+        "resonance_damaged_query": 1.0,
+        "hash_damaged_query": 0.0
+      },
+      {
+        "corruption": 0.8,
+        "resonance_store_corrupted": 1.0,
+        "hash_store_corrupted": 0.0,
+        "resonance_damaged_query": 1.0,
+        "hash_damaged_query": 0.0
+      },
+      {
+        "corruption": 0.9,
+        "resonance_store_corrupted": 1.0,
+        "hash_store_corrupted": 0.0,
+        "resonance_damaged_query": 1.0,
+        "hash_damaged_query": 0.0
+      }
+    ],
+    "flip": [
+      {
+        "corruption": 0.0,
+        "resonance_store_corrupted": 1.0,
+        "hash_store_corrupted": 1.0,
+        "resonance_damaged_query": 1.0,
+        "hash_damaged_query": 0.0
+      },
+      {
+        "corruption": 0.2,
+        "resonance_store_corrupted": 1.0,
+        "hash_store_corrupted": 0.0,
+        "resonance_damaged_query": 1.0,
+        "hash_damaged_query": 0.0
+      },
+      {
+        "corruption": 0.4,
+        "resonance_store_corrupted": 1.0,
+        "hash_store_corrupted": 0.0,
+        "resonance_damaged_query": 1.0,
+        "hash_damaged_query": 0.0
+      },
+      {
+        "corruption": 0.6,
+        "resonance_store_corrupted": 0.0,
+        "hash_store_corrupted": 0.0,
+        "resonance_damaged_query": 1.0,
+        "hash_damaged_query": 0.0
+      },
+      {
+        "corruption": 0.8,
+        "resonance_store_corrupted": 0.0,
+        "hash_store_corrupted": 0.0,
+        "resonance_damaged_query": 1.0,
+        "hash_damaged_query": 0.0
+      },
+      {
+        "corruption": 0.9,
+        "resonance_store_corrupted": 0.0,
+        "hash_store_corrupted": 0.0,
+        "resonance_damaged_query": 1.0,
+        "hash_damaged_query": 0.0
+      }
+    ]
+  }
+}

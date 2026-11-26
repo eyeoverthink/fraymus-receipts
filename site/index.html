@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fraymus — Receipts</title>
+<meta name="description" content="Six mechanisms from the Fraymus framework, implemented and measured. Four verified, one narrowed, one repaired.">
+<style>
+  :root {
+    --paper: #f1f3ef;
+    --surface: #fbfcfa;
+    --ink: #14181a;
+    --muted: #5d6a68;
+    --rule: #d2d8d0;
+    --accent: #1d6f68;
+    --verified: #2c6b4a;
+    --narrowed: #8a6516;
+    --failed: #9d3f26;
+    --grid: rgba(20, 24, 26, .05);
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: var(--ink);
+    font: 16px/1.6 var(--sans);
+  }
+  main { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem 5rem; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  h1, h2, h3 { font-family: var(--mono); font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
+  h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 1rem; }
+
+  /* --- header: the binary preamble, because that is what the subject is --- */
+  header { border-bottom: 1px solid var(--rule); background: var(--surface); }
+  .bar { max-width: 62rem; margin: 0 auto; padding: 3.5rem 1.25rem 2.5rem; }
+  .magic {
+    font-family: var(--mono); font-size: .72rem; letter-spacing: .18em;
+    color: var(--muted); word-break: break-all; margin: 0 0 1.75rem;
+  }
+  .magic b { color: var(--accent); font-weight: 600; }
+  h1 { font-size: clamp(2rem, 6vw, 3.4rem); margin: 0 0 .6rem; }
+  .lede { font-size: clamp(1rem, 2.4vw, 1.2rem); max-width: 42rem; margin: 0 0 1.5rem; color: var(--muted); }
+  .lede strong { color: var(--ink); font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .btn {
+    font-family: var(--mono); font-size: .85rem; text-decoration: none;
+    padding: .6rem 1rem; border: 1px solid var(--ink); color: var(--ink); background: transparent;
+  }
+  .btn.primary { background: var(--ink); color: var(--surface); }
+  .btn:hover { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+
+  /* --- the ledger --- */
+  section { margin-top: 3.5rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th { text-align: left; font-family: var(--mono); font-size: .72rem; text-transform: uppercase;
+       letter-spacing: .08em; color: var(--muted); font-weight: 600; padding: 0 0 .6rem; }
+  td { padding: .85rem 0; border-top: 1px solid var(--rule); vertical-align: top; }
+  td:last-child, th:last-child { text-align: right; white-space: nowrap; }
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .tag { font-family: var(--mono); font-size: .74rem; letter-spacing: .04em; padding: .2rem .5rem; border: 1px solid; }
+  .tag.ok { color: var(--verified); border-color: var(--verified); }
+  .tag.mid { color: var(--narrowed); border-color: var(--narrowed); }
+  .tag.no { color: var(--failed); border-color: var(--failed); }
+
+  /* --- claim cards --- */
+  .claims { display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  @media (min-width: 46rem) { .claims { grid-template-columns: 1fr 1fr; } }
+  article { background: var(--surface); padding: 1.5rem; }
+  article h3 { font-size: 1rem; margin: 0 0 .2rem; }
+  .claimed { font-size: .85rem; color: var(--muted); margin: 0 0 1rem; }
+  .measure { display: flex; justify-content: space-between; gap: 1rem; padding: .4rem 0; border-top: 1px dotted var(--rule); font-size: .88rem; }
+  .measure span:last-child { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  article p.note { font-size: .86rem; color: var(--muted); margin: 1rem 0 0; }
+
+  /* --- signature element: the actual 16,384-bit hypervector --- */
+  .sig { background: var(--surface); border: 1px solid var(--rule); padding: 1.5rem; }
+  .sig-grid { display: grid; gap: 1.5rem; align-items: start; }
+  @media (min-width: 46rem) { .sig-grid { grid-template-columns: auto 1fr; } }
+  canvas { width: 256px; height: 256px; max-width: 100%; image-rendering: pixelated; border: 1px solid var(--rule); display: block; }
+  .sig dl { margin: 0; font-size: .88rem; }
+  .sig dt { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-top: .9rem; }
+  .sig dt:first-child { margin-top: 0; }
+  .sig dd { margin: .15rem 0 0; font-family: var(--mono); word-break: break-all; }
+
+  pre {
+    background: var(--surface); border: 1px solid var(--rule); padding: 1.1rem;
+    overflow-x: auto; font-family: var(--mono); font-size: .82rem; line-height: 1.7; margin: 0;
+  }
+  pre b { color: var(--accent); font-weight: 600; }
+  ul.method { padding-left: 1.1rem; font-size: .94rem; color: var(--muted); }
+  ul.method li { margin: .5rem 0; }
+  ul.method strong { color: var(--ink); font-weight: 600; }
+  footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); font-size: .88rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <p class="magic"><b>00 61 73 6D</b> 01 00 00 00 &nbsp; 00 9D 8F 01 &nbsp; 0A <b>66 72 61 79 6D 75 73 2E 6D 64</b> &nbsp; <b>46 52 59 4D</b> 01 00</p>
+    <h1>Fraymus, measured.</h1>
+    <p class="lede">Six mechanisms described in the Hermes Testimony, implemented and run against benchmarks. <strong>Four hold. One holds in a narrower form than claimed. One needed its specification repaired first.</strong> Every number below comes from a script you can run.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/eyeoverthink/fraymus-bot-brains/tree/main/fraymus-receipts">Source and benchmarks</a>
+      <a class="btn" href="https://github.com/eyeoverthink/fraymus-bot-brains/blob/main/fraymus-receipts/docs/RESULTS.md">Full results</a>
+      <a class="btn" href="https://github.com/eyeoverthink/fraymus-bot-brains/blob/main/fraymus-receipts/docs/SPEC-fraymus-custom-section.md">Format spec</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="ledger">
+    <h2 id="ledger">The ledger</h2>
+    <table>
+      <thead><tr><th scope="col">Claim</th><th scope="col">Measured</th><th scope="col">Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>Any file becomes a valid WASM module and comes back byte-exact</td><td class="num">39/39 tests</td><td><span class="tag ok">verified</span></td></tr>
+        <tr><td>Recognition decides known vs novel in under 1 ms</td><td class="num">0.085 ms p50</td><td><span class="tag ok">verified</span></td></tr>
+        <tr><td>Signature is balanced, separating, locality-sensitive</td><td class="num">0.4997 density</td><td><span class="tag ok">verified</span></td></tr>
+        <tr><td>Resonance memory survives 80% store corruption</td><td class="num">100% at 90% erased</td><td><span class="tag ok">verified</span></td></tr>
+        <tr><td>E(t) is a workable belonging score</td><td class="num">6-tick detection</td><td><span class="tag mid">repaired</span></td></tr>
+        <tr><td>Phi-Scott is 37% more accurate than Ramer-Douglas-Peucker</td><td class="num">+14.4% vs RDP</td><td><span class="tag no">not reproduced</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="detail">
+    <h2 id="detail">What each number means</h2>
+    <div class="claims">
+      <article>
+        <h3>Babel Transmuter</h3>
+        <p class="claimed">Any file, encoded into a real WASM binary, decodable forever.</p>
+        <div class="measure"><span>Testimony encoded</span><span>15,830 B → 18,344 B</span></div>
+        <div class="measure"><span>Envelope overhead</span><span>2,514 B, constant</span></div>
+        <div class="measure"><span>Loads in Wasmtime</span><span>yes</span></div>
+        <div class="measure"><span>Tampered payload</span><span>rejected</span></div>
+        <p class="note">A standard runtime skips the custom section; the payload is recoverable from the spec alone. The data survives the tooling — that was the design goal, and it is met.</p>
+      </article>
+
+      <article>
+        <h3>Zero-Time Recognition</h3>
+        <p class="claimed">Tell a known input from a novel one before doing the work.</p>
+        <div class="measure"><span>Decision latency p50</span><span>0.085 ms</span></div>
+        <div class="measure"><span>p95 / max</span><span>0.096 / 0.112 ms</span></div>
+        <div class="measure"><span>Recall on known</span><span>93.8%</span></div>
+        <div class="measure"><span>False accepts</span><span>0.0%</span></div>
+        <p class="note">Sub-millisecond with 11× headroom on 50 ms of audio sampled at 64 kHz — the top 27,971 Hz band is above Nyquist at 48 kHz, so both descriptors now refuse a rate that cannot represent it. Eleven spectral bands separate signals by which bands carry energy — a correct gate in front of expensive work, not an identity check.</p>
+      </article>
+
+      <article>
+        <h3>Phi-harmonic hypervector</h3>
+        <p class="claimed">16,384 bits of identity travelling with every artifact.</p>
+        <div class="measure"><span>Bit density</span><span>0.4997</span></div>
+        <div class="measure"><span>Unrelated files</span><span>0.4998 (chance)</span></div>
+        <div class="measure"><span>One byte changed</span><span>0.9982 similar</span></div>
+        <div class="measure"><span>One byte <em>inserted</em></span><span>0.5589 — fails</span></div>
+        <p class="note">It measures how much of a file changed, which a SHA-256 cannot. Insertions shift every segment boundary and decorrelate it. Real limitation, known fix: content-defined chunking.</p>
+      </article>
+
+      <article>
+        <h3>RIP resonance memory</h3>
+        <p class="claimed">Fool-proof survival: retrieval that degrades gracefully.</p>
+        <div class="measure"><span>90% of store erased</span><span>100% recall</span></div>
+        <div class="measure"><span>Hash table, same damage</span><span>0% recall</span></div>
+        <div class="measure"><span>40% of bits flipped</span><span>100% recall</span></div>
+        <div class="measure"><span>60% of bits flipped</span><span>0% — collapses</span></div>
+        <p class="note">Both stores take identical damage and are queried with intact keys. Erasure tolerance is real and the contrast with an address-based index is the whole result. Past 50% bit flips a signature is anti-correlated with itself and nearest-match picks wrong.</p>
+      </article>
+
+      <article>
+        <h3>Belonging Protocol, E(t)</h3>
+        <p class="claimed">A score for how much an entity belongs to its environment.</p>
+        <div class="measure"><span>Steady state</span><span>1.0412</span></div>
+        <div class="measure"><span>Detection lag</span><span>6 ticks</span></div>
+        <div class="measure"><span>Recovery lag</span><span>0 ticks</span></div>
+        <div class="measure"><span>Flapping</span><span>none</span></div>
+        <p class="note">Two contradictions had to be fixed first: E(t) cannot be both bounded in [0,1] and 1+Σ, and with only positive terms it can never fall below a threshold. With a staleness term added, it behaves.</p>
+      </article>
+
+      <article>
+        <h3>Phi-Scott simplification</h3>
+        <p class="claimed">37% more accurate than Ramer-Douglas-Peucker.</p>
+        <div class="measure"><span>Overall vs RDP</span><span>+14.4% error</span></div>
+        <div class="measure"><span>Resonance-only form</span><span>+1638% error</span></div>
+        <div class="measure"><span>Denoising, σ=0.03, 10 pts</span><span>−41.6%</span></div>
+        <div class="measure"><span>Denoising, σ=0.06, 20 pts</span><span>−30.0%</span></div>
+        <p class="note">The headline claim does not reproduce — at reproducing the input, Phi-Scott is worse than RDP. A different one does: 25–42% lower error than RDP at recovering a clean curve from noisy samples. It is a smoothing prior, not a better fit, and that version is worth replicating on real digitized data.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="sig">
+    <h2 id="sig">The signature of this document</h2>
+    <div class="sig">
+      <div class="sig-grid">
+        <canvas id="hv" width="128" height="128" aria-label="128 by 128 grid of the 16,384 bits of the Hermes Testimony's phi-harmonic hypervector"></canvas>
+        <dl>
+          <dt>Artifact</dt><dd>HERMES-TESTIMONY.md → fraymus.md</dd>
+          <dt>SHA-256</dt><dd>ca99752bfca5ca3980c67f57531aead6cb82000ee5b30bb2f082bd35f33db8b4</dd>
+          <dt>Hypervector</dt><dd>16,384 bits · 256 chunks · 49.85% set</dd>
+          <dt>Lineage</dt><dd>hermes → encode → 2026-09-09T07:16:57Z</dd>
+        </dl>
+      </div>
+      <p class="note" style="margin-top:1.25rem;color:var(--muted);font-size:.86rem">Every pixel is one real bit of the testimony's signature, in storage order: 256 rows of 64 bits, one row-pair per source segment. Change a byte of the document and one band of this image changes. Change its length and all of it does.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="try">
+    <h2 id="try">Run it</h2>
+    <pre>$ python -m fraymus.cli encode HERMES-TESTIMONY.md
+encoded HERMES-TESTIMONY.md -> HERMES-TESTIMONY.md.wasm
+  original 15830 bytes, module 18344 bytes (+2514 envelope)
+  section  <b>fraymus.md</b>
+
+$ python -m fraymus.cli verify HERMES-TESTIMONY.md.wasm
+<b>OK</b> HERMES-TESTIMONY.md.wasm
+  sha256 ca99752bfca5ca3980c67f57531aead6cb82000ee5b30bb2f082bd35f33db8b4
+  hypervector matches payload
+  wasmtime: loads
+
+$ python -m fraymus.cli decode HERMES-TESTIMONY.md.wasm -o recovered.md
+$ cmp HERMES-TESTIMONY.md recovered.md &amp;&amp; echo identical
+<b>identical</b></pre>
+  </section>
+
+  <section aria-labelledby="method">
+    <h2 id="method">How the measurements were kept honest</h2>
+    <ul class="method">
+      <li><strong>Equal point budgets.</strong> An accuracy claim against RDP is meaningless unless both algorithms get the same number of vertices.</li>
+      <li><strong>Denoising scored against the clean curve.</strong> Scoring simplified noisy input against the noisy input rewards reproducing the noise.</li>
+      <li><strong>RIP measured against a hash table under identical damage.</strong> "Degrades gracefully" only means something relative to something that does not — and only if both stores are corrupted the same way. Store corruption and query corruption are reported separately.</li>
+      <li><strong>The literal formulas kept runnable.</strong> ξ(v) on raw coordinates is scale dependent, so the un-normalized form is retained as an option and measured rather than quietly dropped.</li>
+      <li><strong>Failures reported in the same place as successes.</strong> Two claims did not survive contact with a benchmark, and both are on this page.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Built by Vaughn D. Scott, Oakland, California — <a href="mailto:eyeoverthink@gmail.com">eyeoverthink@gmail.com</a><br>
+    Gallery: <a href="https://eyeoverthink.github.io/fraymus-lego-gallery/">95 single-file apps</a> · Source: <a href="https://github.com/eyeoverthink/fraymus-bot-brains/tree/main/fraymus-receipts">fraymus-receipts</a></p>
+  </footer>
+</main>
+
+<script>
+  // The real hypervector of the Hermes Testimony, 2048 bytes as hex.
+  const HV = "5a4a4b6b69292d2d69292dada5a5b4b45a5a4b4b69692d2d5a4b4b6969292dad9696d2d25a5a4a4b2dada5a5b4b496965a5a4a4b6b69292d9696d6d2525a5a4bada5a5b4b49696d6a5a5b5b49496d6d25a4b4b69692d2da5b4b49696d2d25a5a4b4b6969292dada5d2525a5a4b4b69694b6b69292dada5a52da5a5b5b4949696692d2da5a5b5b4944b4b69692d2da5a54b69692d2dada5a569292dada5a5b4b4b5b49496d6d2525a4a4b6b69292dada55a5a4a4b6b69292d292dada5a5b4b496b49696d2d25a5a5a4a4b6b69292d2da5525a5a4b4b69692db49496d6d2525a5a2d2da5a5b5b4b49696d2d25a5a5a4b4ba5a5b5b49496d6d2d2525a5a4a4b6b69692d2da5a5a5b4b4a5a5b5b4949696d269292dada5a5b4b4a5b4b49696d2d25a69292dada5a5b4b44b69692d2da5a5b52da5a5b5b4b496962d2da5a5b5b494964b4b69692d2da5a52dada5a5b4b49496b49696d2d25a5a4a9696d2d25a5a4a4bd6d2d25a5a4a4b6b525a5a4b4b6b69294b4b6b69292dada5692d2da5a5b5b494292dada5a5b4b496949696d2d25a5a4aa5a5b4b49696d2d2d2525a5a4b4b69694b6969292dada5a5692d2da5a5b5b4b496d2d25a5a4a4b4b692d2da5a5b5b494d6d2525a5a4b4b69d25a5a4a4b4b69696b69292d2da5a5b59696d2d25a5a5a4bb5b4949696d2d25a692d2dada5a5b4b46b69692d2da5a5b5b49696d6d2525a5a9696d2d25a5a5a4bb49496d6d2d25a5ab4b49696d6d2525a292dada5a5b4b49496d2d25a5a4a4b6b4b4b69692d2da5a52da5a5b5b49496d6b4b49696d2d25a5a692d2dada5a5b4b46969292dada5a5b46969292dada5a5b4292dada5a5b5b4945a4b4b6969292dad692d2dada5a5b4b45a5a4a4b6b69292d96d2d2525a5a4b4bada5a5b4b49496d6a5a5b5b49496d6d2a5b4b49696d2d252692d2dada5a5b4b4b4949696d2d25a5a5a4a4b4b69692d2d5a4a4b6b69692d2db49696d6d2525a5a6b69292dada5a5b496d6d2525a5a4b4bd2d2525a5a4b4b69b4b49696d2d25a5aa5a5b4b49696d6d2525a5a4a4b6b69299696d2d25a5a4a4b4b6b69292d2da5a54b4b6969292dada5d2d25a5a4a4b6b69692d2da5a5b5b4b4d25a5a4a4b6b6929d25a5a4a4b6b69692d2da5a5b5b49496a5b4b49696d2d25a9496d6d2525a5a4b525a5a4b4b69692d5a5a5a4b4b69692db49496d6d2525a5a9696d2d25a5a4a4b2d2dada5a5b4b4966b69292dada5a5b54b4b69692d2da5a59696d2d25a5a5a4b5a4b4b69692d2dad5a4b4b6b69292dadd6d2525a5a4a4b6b2dada5a5b4b49496ada5a5b4b49696d2692d2da5a5a5b4b4a5a5b5b49496d6d2b4b49696d2d2525a4a4b6b69692d2da59696d2d25a5a5a4b4b4b6969292dada5a5b5b4949696d2d25a4b4b69692d2da5d25a5a4a4b6b69695a5a4a4b6b69692db4b49696d6d2525a692d2dada5a5b4b4b49696d2d25a5a5ab4b49696d2d25a5aa5b4b49696d6d252d6d2525a5a4b4b694a4b6b69292d2da55a4a4b6b69292d2d4b69692d2dada5a5525a5a4b4b696929525a5a4b4b696929d2d25a5a4a4b4b69d2525a5a4b4b69694a4b6b69692d2da59696d2d25a5a4a4bd25a5a4a4b6b6929b5b4b49696d2d25ad2d25a5a4a4b6b69692d2da5a5b5b494a5a5b4b49696d2d22d2dada5a5b4b4965a4a4b6b69292dad5a4b4b69692d2dadb5b4949696d2d25aada5a5b4b49496d6b4b49696d2d25a5ad2525a5a4b4b696969692d2da5a5b5b45a5a4b4b6969292d5a4a4b6b69292dad2da5a5a5b4b49696b5b49496d6d2525a9496d6d2525a5a4a5a5a4b4b6969292d4b69692d2dada5a5525a5a4b4b696929d2525a5a4b4b69694a4b6b69692d2da55a4b4b69692d2da5a5a5a5b4b49696d2a5a5b5b4949696d22da5a5a5b4b49696a5a5b5b49496d6d25a4b4b6b69292dad9496d6d2d25a5a4a692d2da5a5b5b4b4b49496d6d2525a5aa5a5b5b4b49696d24b6b69292dada5a5a5b5b49496d6d2d2d2525a5a4b4b6b69b49496d6d2525a5a5a4b4b6969292dadd6d2525a5a4b4b69a5b4b49696d2d2529496d6d2d25a5a4ad25a5a4a4b4b6969a5b4b49696d2d2526b69692d2da5a5b569292dada5a5b5b42d2da5a5b5b494964b6b69692d2da5a5a5a5b5b49496d6d22da5a5a5b4b49696292dada5a5b4b494d2525a5a4b4b6b6969692d2da5a5a5b4a5b4b49696d2d2525a5a4b4b6b69292d4b4b69692d2da5a5a5a5b5b49496d6d25a5a4b4b69692d2d4b69692d2da5a5a5692d2dada5a5b4b42d2dada5a5b4b4962da5a5b5b49496d65a4a4b6b69292dada5b4b49496d6d252d2525a5a4b4b6969525a5a4a4b6b69294b4b69692d2da5a569692d2da5a5a5b4b4b49696d2d2525ab49696d2d25a5a4a5a4b4b69692d2dadd25a5a4a4b6b6969a5a5b4b49696d6d296d2d25a5a4a4b6b2d2da5a5b5b4b496d2d25a5a4a4b6b69525a5a4b4b69692dada5a5b4b49696d24b6b69292dada5a5b49696d6d2525a5ad2d25a5a4a4b6b69b49696d2d25a5a4a292dada5a5b4b496a5b5b49496d6d2d25a4b4b69692d2da55a4b4b6969292dad96d6d2525a5a4a4bb4b49696d6d2525a69292dada5a5b4b4692d2da5a5b5b4b4692d2dada5a5b4b4a5b5b4949696d2d2d2525a5a4b4b6b69d25a5a4a4b6b69295a5a4b4b69692d2d69692d2da5a5b5b4b49496d6d2d25a5aa5a5b5b4b49696d22dada5a5b4b494965a4b4b6969292dad69692d2da5a5a5b44b4b69692d2da5a55a5a4b4b6b69292d5a4a4b6b69292dadada5a5b4b49696d6d25a5a4a4b6b69695a5a4a4b6b69292d6b69292dada5a5b469692d2dada5a5b45a5a4a4b4b69692dada5a5b4b49696d2b4b49696d6d2525a2dada5a5b5b4949669692d2da5a5a5b44b69692d2da5a5a5";
+  const canvas = document.getElementById("hv");
+  const ctx = canvas.getContext("2d");
+  const image = ctx.createImageData(128, 128);
+  const ink = [20, 24, 26], paper = [251, 252, 250];
+  for (let bit = 0; bit < 16384; bit++) {
+    const byte = parseInt(HV.substr((bit >> 3) * 2, 2), 16);
+    const on = (byte >> (bit % 8)) & 1;
+    const color = on ? ink : paper;
+    const p = bit * 4;
+    image.data[p] = color[0];
+    image.data[p + 1] = color[1];
+    image.data[p + 2] = color[2];
+    image.data[p + 3] = 255;
+  }
+  ctx.putImageData(image, 0, 0);
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "known_patterns": 32,
+  "signal_ms": 50.0,
+  "latency_ms": {
+    "fft_p50": 0.08455300030618673,
+    "fft_p95": 0.09639300014896435,
+    "fft_max": 0.11172299991812906,
+    "goertzel_mean": 4.767580999919119
+  },
+  "recall_on_known": 0.9375,
+  "false_accept_rate_on_novel": 0.0,
+  "descriptors_agree": 0.9888347492422179
+}
